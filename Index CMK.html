@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centre Médical de Kinshasa (CMK) – Votre santé, notre priorité</title>
+  <meta name="description" content="Centre Médical de Kinshasa - Établissement médical privé accrédité par le Ministère de la Santé. Consultations, Urgences 24/7, Chirurgie, Soins intensifs. Avenue Wagenia N°168, Gombe, Kinshasa." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cmk: {
+              50:  '#EEF4FB', 100: '#D6E6F4', 200: '#AECDE9', 300: '#7FAFD9',
+              400: '#4E8BC5', 500: '#2A6CB0', 600: '#0B5FAB', 700: '#094B87',
+              800: '#073968', 900: '#052849', 950: '#031A31',
+            },
+            heal: { 400: '#34D399', 500: '#10B981', 600: '#059669', 700: '#047857' },
+            gold: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' }
+          },
+          boxShadow: {
+            'soft': '0 8px 24px -8px rgba(11, 95, 171, 0.15)',
+            'medical': '0 20px 40px -12px rgba(5, 40, 73, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .gradient-hero {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(16,185,129,0.18) 0%, transparent 50%),
+        radial-gradient(circle at 80% 30%, rgba(245,158,11,0.12) 0%, transparent 45%),
+        linear-gradient(135deg, #052849 0%, #073968 45%, #0B5FAB 100%);
+    }
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.18); }
+    .pulse-dot::before { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: currentColor; opacity: .5; animation: ping 1.6s cubic-bezier(0,0,0.2,1) infinite; }
+    @keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+    .chip.active { background: #0B5FAB; color: white; border-color: #0B5FAB; }
+    .fade-in { animation: fadeIn .35s ease-out both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -18px rgba(5,40,73,.35); }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: #AECDE9; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4E8BC5; }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200/60">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cmk-600 to-cmk-800 grid place-items-center shadow-soft">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="currentColor"><path d="M10 3h4v6h6v4h-6v6h-4v-6H4V9h6V3z"/></svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-extrabold text-cmk-900 tracking-tight text-lg">CMK</div>
+          <div class="text-[10px] uppercase tracking-widest text-slate-500 -mt-0.5">Centre Médical de Kinshasa</div>
+        </div>
+      </a>
+      <div class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600">
+        <a href="#accueil"  class="px-3 py-2 rounded-lg hover:bg-cmk-50 hover:text-cmk-700 transition">Accueil</a>
+        <a href="#services" class="px-3 py-2 rounded-lg hover:bg-cmk-50 hover:text-cmk-700 transition">Services</a>
+        <a href="#medecins" class="px-3 py-2 rounded-lg hover:bg-cmk-50 hover:text-cmk-700 transition">Médecins</a>
+        <a href="#rdv"      class="px-3 py-2 rounded-lg hover:bg-cmk-50 hover:text-cmk-700 transition">Rendez-vous</a>
+        <a href="#contact"  class="px-3 py-2 rounded-lg hover:bg-cmk-50 hover:text-cmk-700 transition">Contact</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="tel:+243898950300" class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold text-cmk-700 hover:text-cmk-900">
+          <span class="relative flex w-2 h-2">
+            <span class="pulse-dot absolute inline-flex w-2 h-2 text-heal-500"></span>
+            <span class="relative inline-flex w-2 h-2 rounded-full bg-heal-500"></span>
+          </span>
+          Urgences 24/7
+        </a>
+        <a href="#rdv" class="inline-flex items-center gap-2 bg-cmk-600 hover:bg-cmk-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-soft transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M3 11h18M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Prendre RDV
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <section id="accueil" class="relative pt-24 pb-16 gradient-hero text-white overflow-hidden">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-8 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7">
+        <span class="inline-flex items-center gap-2 glass text-white/90 px-3 py-1.5 rounded-full text-xs font-medium mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-heal-400"></span>
+          Accrédité par le Ministère de la Santé — RDC
+        </span>
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+          Votre santé,<br/>
+          <span class="bg-gradient-to-r from-heal-400 via-gold-400 to-white bg-clip-text text-transparent">notre priorité absolue.</span>
+        </h1>
+        <p class="mt-6 text-white/80 text-lg max-w-2xl leading-relaxed">
+          Au cœur de Kinshasa depuis plus de 20 ans, le CMK combine expertise médicale internationale et proximité congolaise pour offrir des soins d'excellence 24 heures sur 24.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#rdv" class="inline-flex items-center gap-2 bg-white text-cmk-800 hover:bg-cmk-50 font-semibold px-5 py-3 rounded-xl shadow-medical transition">
+            Prendre rendez-vous en ligne
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#services" class="inline-flex items-center gap-2 glass hover:bg-white/15 text-white font-semibold px-5 py-3 rounded-xl transition">Découvrir nos services</a>
+          <a href="tel:+243898950300" class="inline-flex items-center gap-2 text-white/80 hover:text-white font-semibold px-3 py-3 rounded-xl transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3l2 5-2.5 1.5a11 11 0 005 5L12 12l5 2v3a2 2 0 01-2 2A15 15 0 013 5z"/></svg>
+            +243 89 89 50 300
+          </a>
+        </div>
+        <div class="mt-10 max-w-2xl">
+          <label class="text-xs uppercase tracking-widest text-white/60 font-semibold">Recherche rapide</label>
+          <div class="mt-2 flex items-center bg-white rounded-2xl shadow-medical p-1.5">
+            <svg class="w-5 h-5 ml-3 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="globalSearch" type="text" placeholder="Cherchez un service, un médecin, une spécialité…" class="flex-1 px-3 py-2.5 text-slate-800 placeholder-slate-400 outline-none" />
+            <button onclick="scrollToResults()" class="bg-cmk-600 hover:bg-cmk-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition">Chercher</button>
+          </div>
+          <div id="searchHint" class="mt-3 text-white/60 text-xs hidden"><span id="searchHintText"></span></div>
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="glass rounded-3xl p-6 shadow-medical">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <div class="text-xs uppercase tracking-widest text-white/60 font-semibold">Vue d'ensemble</div>
+              <div class="text-white font-display font-bold text-xl">Le CMK en chiffres</div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 bg-heal-500/20 text-heal-400 text-xs font-semibold px-2.5 py-1 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-heal-400"></span>En direct
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+              <div class="text-white/70 text-xs">Médecins</div>
+              <div class="mt-2 text-3xl font-display font-extrabold text-white">42</div>
+              <div class="text-white/60 text-xs mt-1">dont 28 spécialistes</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+              <div class="text-white/70 text-xs">Spécialités</div>
+              <div class="mt-2 text-3xl font-display font-extrabold text-white">18</div>
+              <div class="text-white/60 text-xs mt-1">domaines couverts</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+              <div class="text-white/70 text-xs">Lits d'hospitalisation</div>
+              <div class="mt-2 text-3xl font-display font-extrabold text-white">85</div>
+              <div class="text-white/60 text-xs mt-1">dont 8 en soins intensifs</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+              <div class="text-white/70 text-xs">Urgences</div>
+              <div class="mt-2 text-3xl font-display font-extrabold text-white">24<span class="text-heal-400">/7</span></div>
+              <div class="text-white/60 text-xs mt-1">disponibilité continue</div>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center justify-between bg-gold-500/15 border border-gold-500/30 rounded-xl px-4 py-3">
+            <div class="text-white/90 text-sm"><span class="font-semibold text-gold-400">+15 000</span> patients accueillis chaque année</div>
+            <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg class="absolute bottom-0 inset-x-0 text-slate-50" viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="currentColor" d="M0,32L60,26.7C120,21,240,11,360,16C480,21,600,43,720,45.3C840,48,960,32,1080,26.7C1200,21,1320,27,1380,29.3L1440,32L1440,60L0,60Z"></path></svg>
+  </section>
+
+  <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs uppercase tracking-widest font-bold text-cmk-600">Nos services</span>
+        <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-cmk-900 tracking-tight">Un plateau technique complet, un seul lieu.</h2>
+        <p class="mt-3 text-slate-600 max-w-2xl">Filtrez par catégorie pour trouver rapidement le service dont vous avez besoin.</p>
+      </div>
+      <div class="text-sm text-slate-500"><span id="servicesCount"></span> services affichés</div>
+    </div>
+    <div id="serviceFilters" class="flex flex-wrap gap-2 mb-8"></div>
+    <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div id="servicesEmpty" class="hidden text-center py-16 text-slate-400">Aucun service ne correspond à votre recherche.</div>
+  </section>
+
+  <section id="medecins" class="bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-bold text-cmk-600">Notre équipe</span>
+          <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-cmk-900 tracking-tight">Rencontrez nos médecins.</h2>
+          <p class="mt-3 text-slate-600 max-w-2xl">Filtrez par spécialité, langue ou disponibilité.</p>
+        </div>
+        <div class="text-sm text-slate-500"><span id="doctorsCount"></span> médecin(s) disponible(s)</div>
+      </div>
+      <div class="grid md:grid-cols-4 gap-3 mb-8">
+        <div class="md:col-span-2">
+          <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Spécialité</label>
+          <select id="filterSpecialty" class="mt-1 w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-cmk-500 focus:border-cmk-500 outline-none">
+            <option value="">Toutes les spécialités</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Langue</label>
+          <select id="filterLanguage" class="mt-1 w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-cmk-500 focus:border-cmk-500 outline-none">
+            <option value="">Toutes les langues</option><option>Français</option><option>Lingala</option><option>Anglais</option><option>Swahili</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Disponibilité</label>
+          <select id="filterAvailability" class="mt-1 w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-cmk-500 focus:border-cmk-500 outline-none">
+            <option value="">Toutes</option><option value="today">Aujourd'hui</option><option value="week">Cette semaine</option>
+          </select>
+        </div>
+      </div>
+      <div id="doctorsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      <div id="doctorsEmpty" class="hidden text-center py-16 text-slate-400">Aucun médecin ne correspond à ces critères.</div>
+    </div>
+  </section>
+
+  <section id="rdv" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24">
+    <div class="grid lg:grid-cols-5 gap-10 items-start">
+      <div class="lg:col-span-2">
+        <span class="text-xs uppercase tracking-widest font-bold text-cmk-600">Rendez-vous en ligne</span>
+        <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-cmk-900 tracking-tight">En 60 secondes, votre RDV est confirmé.</h2>
+        <p class="mt-4 text-slate-600 leading-relaxed">Fini les longues attentes au téléphone. Sélectionnez un service, choisissez votre créneau, et recevez la confirmation par SMS ou WhatsApp.</p>
+        <ul class="mt-6 space-y-3">
+          <li class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-heal-100 text-heal-700 grid place-items-center flex-shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+            <div><span class="font-semibold text-slate-800">Confirmation immédiate</span><br/><span class="text-slate-500 text-sm">SMS et email envoyés instantanément</span></div>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-heal-100 text-heal-700 grid place-items-center flex-shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+            <div><span class="font-semibold text-slate-800">Rappel automatique</span><br/><span class="text-slate-500 text-sm">Rappel 24h avant sur WhatsApp</span></div>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-heal-100 text-heal-700 grid place-items-center flex-shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+            <div><span class="font-semibold text-slate-800">Paiement mobile money</span><br/><span class="text-slate-500 text-sm">M-Pesa, Airtel Money, Orange Money</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="lg:col-span-3">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-medical border border-slate-100">
+          <div class="flex items-center gap-2 mb-6" id="stepIndicator">
+            <div class="step flex-1 h-1.5 rounded-full bg-cmk-600"></div>
+            <div class="step flex-1 h-1.5 rounded-full bg-slate-200"></div>
+            <div class="step flex-1 h-1.5 rounded-full bg-slate-200"></div>
+          </div>
+          <form id="rdvForm" onsubmit="submitRdv(event)">
+            <div class="step-content" data-step="1">
+              <h3 class="font-display font-bold text-xl text-cmk-900 mb-4">1. Quel service souhaitez-vous ?</h3>
+              <div class="grid sm:grid-cols-2 gap-3" id="rdvServiceChoices"></div>
+              <div class="mt-6 flex justify-end">
+                <button type="button" onclick="nextStep()" class="bg-cmk-600 hover:bg-cmk-700 text-white font-semibold px-5 py-2.5 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed" id="nextBtn1" disabled>Suivant →</button>
+              </div>
+            </div>
+            <div class="step-content hidden" data-step="2">
+              <h3 class="font-display font-bold text-xl text-cmk-900 mb-4">2. Choisissez votre créneau</h3>
+              <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 mb-4" id="dateChoices"></div>
+              <div class="grid grid-cols-4 sm:grid-cols-6 gap-2" id="timeChoices"></div>
+              <div class="mt-6 flex justify-between">
+                <button type="button" onclick="prevStep()" class="text-slate-500 hover:text-slate-800 font-semibold px-4 py-2.5 rounded-xl transition">← Retour</button>
+                <button type="button" onclick="nextStep()" class="bg-cmk-600 hover:bg-cmk-700 text-white font-semibold px-5 py-2.5 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed" id="nextBtn2" disabled>Suivant →</button>
+              </div>
+            </div>
+            <div class="step-content hidden" data-step="3">
+              <h3 class="font-display font-bold text-xl text-cmk-900 mb-4">3. Vos coordonnées</h3>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Nom complet</label><input required type="text" class="mt-1 w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-cmk-500 focus:border-cmk-500 outline-none" placeholder="Jean-Pierre Mukendi"/></div>
+                <div><label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Téléphone</label><input required type="tel" class="mt-1 w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-cmk-500 focus:border-cmk-500 outline-none" placeholder="+243 …"/></div>
+                <div><label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Email (optionnel)</label><input type="email" class="mt-1 w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-cmk-500 focus:border-cmk-500 outline-none" placeholder="nom@exemple.com"/></div>
+                <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Motif (optionnel)</label><textarea rows="3" class="mt-1 w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-cmk-500 focus:border-cmk-500 outline-none" placeholder="Décrivez brièvement votre motif…"></textarea></div>
+              </div>
+              <div class="mt-6 flex justify-between">
+                <button type="button" onclick="prevStep()" class="text-slate-500 hover:text-slate-800 font-semibold px-4 py-2.5 rounded-xl transition">← Retour</button>
+                <button type="submit" class="bg-heal-600 hover:bg-heal-700 text-white font-semibold px-5 py-2.5 rounded-xl transition inline-flex items-center gap-2">
+                  Confirmer le rendez-vous
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </button>
+              </div>
+            </div>
+            <div id="rdvSuccess" class="hidden text-center py-8">
+              <div class="w-16 h-16 mx-auto rounded-full bg-heal-100 text-heal-600 grid place-items-center"><svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+              <h3 class="mt-4 font-display font-bold text-2xl text-cmk-900">Rendez-vous confirmé !</h3>
+              <p class="mt-2 text-slate-600 text-sm">Confirmation par SMS et WhatsApp dans quelques minutes.</p>
+              <div id="rdvSummary" class="mt-6 bg-cmk-50 rounded-2xl p-4 text-left inline-block text-sm text-cmk-900"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="bg-cmk-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 grid lg:grid-cols-3 gap-10">
+      <div class="lg:col-span-2">
+        <span class="text-xs uppercase tracking-widest font-bold text-heal-400">Contact & accès</span>
+        <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl tracking-tight">Nous rendre visite.</h2>
+        <p class="mt-3 text-white/70 max-w-xl">Au cœur de la Gombe, à 5 minutes du Boulevard du 30 Juin.</p>
+        <div class="mt-8 grid sm:grid-cols-2 gap-4">
+          <div class="glass rounded-2xl p-5">
+            <div class="text-heal-400 text-xs font-semibold uppercase tracking-widest">Adresse</div>
+            <div class="mt-2 font-semibold">Avenue Wagenia N°168</div>
+            <div class="text-white/70 text-sm">Commune de la Gombe, Kinshasa, RDC</div>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <div class="text-heal-400 text-xs font-semibold uppercase tracking-widest">Téléphones</div>
+            <div class="mt-2 text-sm space-y-1">
+              <a href="tel:+243898950300" class="block hover:text-heal-400">+243 89 89 50 300</a>
+              <a href="tel:+243898950305" class="block hover:text-heal-400">+243 89 89 50 305</a>
+              <a href="tel:+243998265004" class="block hover:text-heal-400">+243 99 82 65 004</a>
+            </div>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <div class="text-heal-400 text-xs font-semibold uppercase tracking-widest">Email</div>
+            <a href="mailto:dgcmk@ic.cd" class="mt-2 block font-semibold hover:text-heal-400">dgcmk@ic.cd</a>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <div class="text-heal-400 text-xs font-semibold uppercase tracking-widest">Horaires</div>
+            <div class="mt-2 text-sm">
+              <div class="flex justify-between"><span class="text-white/70">Consultations</span><span>Lun–Sam · 7h–19h</span></div>
+              <div class="flex justify-between"><span class="text-white/70">Urgences</span><span class="text-heal-400 font-semibold">24h/24 · 7j/7</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="rounded-3xl overflow-hidden shadow-medical border border-white/10">
+          <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=15.29%2C-4.32%2C15.31%2C-4.30&layer=mapnik&marker=-4.31%2C15.30" class="w-full h-64 bg-slate-800" loading="lazy"></iframe>
+          <div class="glass p-5">
+            <div class="text-xs uppercase tracking-widest text-heal-400 font-semibold">Urgence médicale ?</div>
+            <div class="mt-1 font-display font-bold text-xl">Appelez maintenant</div>
+            <a href="tel:+243898950300" class="mt-3 w-full inline-flex items-center justify-center gap-2 bg-heal-500 hover:bg-heal-600 text-white font-bold px-4 py-3 rounded-xl transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3l2 5-2.5 1.5a11 11 0 005 5L12 12l5 2v3a2 2 0 01-2 2A15 15 0 013 5z"/></svg>
+              +243 89 89 50 300
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
+        <div>© 2026 Centre Médical de Kinshasa — Tous droits réservés</div>
+        <div>Établissement privé accrédité · Ministère de la Santé, RDC</div>
+      </div>
+    </div>
+  </section>
+
+  <a href="https://wa.me/243898950300" target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-heal-500 hover:bg-heal-600 text-white grid place-items-center shadow-medical transition">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .07 5.33.07 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.64a11.9 11.9 0 0 0 5.74 1.46h.01c6.62 0 11.95-5.33 11.95-11.94 0-3.19-1.24-6.19-3.46-8.4zM12.02 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.72.97.99-3.63-.24-.37a9.83 9.83 0 0 1-1.51-5.24c0-5.5 4.47-9.97 9.97-9.97 2.66 0 5.16 1.04 7.04 2.92a9.9 9.9 0 0 1 2.92 7.05c0 5.5-4.47 9.86-9.05 9.86zm5.71-7.4c-.31-.16-1.83-.9-2.11-1s-.49-.16-.7.16-.8 1-.98 1.21-.36.24-.67.08a8.09 8.09 0 0 1-2.38-1.47 8.94 8.94 0 0 1-1.65-2.05c-.17-.31 0-.47.14-.62.14-.14.31-.36.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.7-1.69-.96-2.31-.25-.6-.51-.52-.7-.53h-.6c-.21 0-.55.08-.83.39-.28.31-1.09 1.07-1.09 2.6s1.11 3.02 1.27 3.23c.15.21 2.19 3.34 5.31 4.68.74.32 1.32.51 1.77.66.74.24 1.42.2 1.95.12.6-.09 1.83-.75 2.09-1.47.26-.72.26-1.34.18-1.47-.08-.13-.28-.21-.6-.37z"/></svg>
+  </a>
+
+  <script>
+    const services = [
+      { id: 's1',  name: "Consultations générales", cat: "Consultation", icon: "🩺", desc: "Consultation avec un médecin généraliste pour tout motif de santé.", price: "20 USD" },
+      { id: 's2',  name: "Urgences 24/7", cat: "Urgence", icon: "🚑", desc: "Prise en charge immédiate 24 heures sur 24, 7 jours sur 7.", price: "Selon acte" },
+      { id: 's3',  name: "Soins intensifs (ICU)", cat: "Hospitalisation", icon: "🫀", desc: "Unité de soins intensifs de 8 lits avec équipement moderne.", price: "Sur devis" },
+      { id: 's4',  name: "Chirurgie générale", cat: "Chirurgie", icon: "🔪", desc: "Blocs opératoires équipés pour la chirurgie viscérale et pariétale.", price: "Sur devis" },
+      { id: 's5',  name: "Chirurgie orthopédique", cat: "Chirurgie", icon: "🦴", desc: "Fractures, prothèses, chirurgie du sport.", price: "Sur devis" },
+      { id: 's6',  name: "Maternité & obstétrique", cat: "Maternité", icon: "🤰", desc: "Suivi de grossesse, accouchement, césariennes.", price: "À partir de 400 USD" },
+      { id: 's7',  name: "Pédiatrie", cat: "Consultation", icon: "🧸", desc: "Suivi du nouveau-né à l'adolescent, vaccination.", price: "25 USD" },
+      { id: 's8',  name: "Gynécologie", cat: "Consultation", icon: "🌸", desc: "Consultations, dépistage, planning familial.", price: "30 USD" },
+      { id: 's9',  name: "Cardiologie", cat: "Consultation", icon: "❤️", desc: "Consultation, ECG, échocardiographie.", price: "40 USD" },
+      { id: 's10', name: "Imagerie médicale", cat: "Diagnostic", icon: "📷", desc: "Radiographie numérique, échographie, doppler.", price: "À partir de 15 USD" },
+      { id: 's11', name: "Laboratoire d'analyses", cat: "Diagnostic", icon: "🧪", desc: "Analyses biologiques, sérologies, bilans sanguins.", price: "À partir de 5 USD" },
+      { id: 's12', name: "Pharmacie hospitalière", cat: "Pharmacie", icon: "💊", desc: "Pharmacie interne 24/7 avec médicaments certifiés.", price: "—" },
+      { id: 's13', name: "Ophtalmologie", cat: "Consultation", icon: "👁️", desc: "Consultation, réfraction, prescription de verres.", price: "30 USD" },
+      { id: 's14', name: "ORL", cat: "Consultation", icon: "👂", desc: "Otorhinolaryngologie – oreille, nez, gorge.", price: "30 USD" },
+      { id: 's15', name: "Dermatologie", cat: "Consultation", icon: "🧴", desc: "Consultation dermatologique, esthétique.", price: "35 USD" },
+      { id: 's16', name: "Kinésithérapie", cat: "Rééducation", icon: "🧘", desc: "Rééducation post-op, sportive, neurologique.", price: "15 USD / séance" },
+      { id: 's17', name: "Vaccinations", cat: "Prévention", icon: "💉", desc: "Vaccins enfants et adultes selon calendrier OMS.", price: "Variable" },
+      { id: 's18', name: "Bilans de santé", cat: "Prévention", icon: "▪", desc: "Check-up complet homme / femme / entreprise.", price: "À partir de 80 USD" },
+    ];
+
+    const doctors = [
+      { name: "Dr Aline Mvuezolo",     spec: "Cardiologie",    langs: ["Français","Lingala","Anglais"],   avail: "today", exp: 12 },
+      { name: "Dr Patrick Kabongo",    spec: "Chirurgie générale", langs: ["Français","Lingala"],        avail: "week",  exp: 18 },
+      { name: "Dr Grâce Bolumbu",      spec: "Gynécologie",    langs: ["Français","Lingala","Anglais"],   avail: "today", exp: 9  },
+      { name: "Dr Jean-Marie Kasongo", spec: "Pédiatrie",      langs: ["Français","Swahili"],             avail: "today", exp: 22 },
+      { name: "Dr Sylvie Ntumba",      spec: "Médecine interne", langs: ["Français","Lingala"],           avail: "week",  exp: 14 },
+      { name: "Dr Emmanuel Lubaki",    spec: "Orthopédie",     langs: ["Français","Anglais"],             avail: "week",  exp: 20 },
+      { name: "Dr Charlotte Nzeza",    spec: "Ophtalmologie",  langs: ["Français","Lingala"],             avail: "today", exp: 11 },
+      { name: "Dr Christian Mavinga",  spec: "ORL",            langs: ["Français","Lingala","Anglais"],   avail: "week",  exp: 8  },
+      { name: "Dr Rachelle Kimuanga",  spec: "Dermatologie",   langs: ["Français","Anglais"],             avail: "today", exp: 7  },
+      { name: "Dr Bruno Ilunga",       spec: "Anesthésie-Réa", langs: ["Français","Swahili"],             avail: "week",  exp: 16 },
+      { name: "Dr Fabrice Tshibangu",  spec: "Néphrologie",    langs: ["Français","Lingala"],             avail: "week",  exp: 13 },
+      { name: "Dr Nadine Mputu",       spec: "Endocrinologie", langs: ["Français","Anglais"],             avail: "today", exp: 10 },
+    ];
+
+    const categories = ["Tous", ...new Set(services.map(s => s.cat))];
+    let activeCat = "Tous";
+    let searchQuery = "";
+
+    const filtersEl = document.getElementById('serviceFilters');
+    categories.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = "chip px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-slate-600 hover:border-cmk-500 hover:text-cmk-700 text-sm font-medium transition";
+      if (c === "Tous") btn.classList.add("active");
+      btn.textContent = c;
+      btn.dataset.cat = c;
+      btn.onclick = () => {
+        activeCat = c;
+        document.querySelectorAll('#serviceFilters .chip').forEach(b => b.classList.toggle('active', b.dataset.cat === c));
+        renderServices();
+      };
+      filtersEl.appendChild(btn);
+    });
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      const empty = document.getElementById('servicesEmpty');
+      const q = searchQuery.trim().toLowerCase();
+      const list = services.filter(s =>
+        (activeCat === "Tous" || s.cat === activeCat) &&
+        (q === "" || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q))
+      );
+      grid.innerHTML = "";
+      empty.classList.toggle('hidden', list.length > 0);
+      document.getElementById('servicesCount').textContent = list.length;
+      list.forEach(s => {
+        const card = document.createElement('div');
+        card.className = "card-hover fade-in bg-white rounded-2xl p-6 border border-slate-100 shadow-soft";
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-cmk-50 text-2xl grid place-items-center">${s.icon}</div>
+            <span class="text-[10px] uppercase tracking-widest font-bold text-cmk-600 bg-cmk-50 px-2 py-1 rounded-full">${s.cat}</span>
+          </div>
+          <h3 class="mt-4 font-display font-bold text-lg text-cmk-900">${s.name}</h3>
+          <p class="mt-2 text-slate-600 text-sm leading-relaxed">${s.desc}</p>
+          <div class="mt-5 flex items-center justify-between">
+            <div class="text-xs font-semibold text-slate-500">Tarif indicatif · <span class="text-cmk-700">${s.price}</span></div>
+            <button onclick="pickServiceForRdv('${s.id}')" class="text-cmk-600 hover:text-cmk-800 text-sm font-semibold inline-flex items-center gap-1">Réserver
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+    renderServices();
+
+    const specSelect = document.getElementById('filterSpecialty');
+    [...new Set(doctors.map(d => d.spec))].sort().forEach(s => {
+      const o = document.createElement('option'); o.value = s; o.textContent = s; specSelect.appendChild(o);
+    });
+
+    function renderDoctors() {
+      const grid = document.getElementById('doctorsGrid');
+      const empty = document.getElementById('doctorsEmpty');
+      const spec = document.getElementById('filterSpecialty').value;
+      const lang = document.getElementById('filterLanguage').value;
+      const avail = document.getElementById('filterAvailability').value;
+      const q = searchQuery.trim().toLowerCase();
+      const list = doctors.filter(d =>
+        (!spec  || d.spec === spec) &&
+        (!lang  || d.langs.includes(lang)) &&
+        (!avail || d.avail === avail) &&
+        (q === "" || d.name.toLowerCase().includes(q) || d.spec.toLowerCase().includes(q))
+      );
+      grid.innerHTML = "";
+      empty.classList.toggle('hidden', list.length > 0);
+      document.getElementById('doctorsCount').textContent = list.length;
+      list.forEach(d => {
+        const initials = d.name.replace(/^Dr\s+/,'').split(' ').map(n=>n[0]).slice(0,2).join('');
+        const availBadge = d.avail === 'today'
+          ? '<span class="inline-flex items-center gap-1.5 text-heal-700 bg-heal-100 text-[11px] font-semibold px-2 py-1 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-heal-500"></span>Dispo aujourd\'hui</span>'
+          : '<span class="inline-flex items-center gap-1.5 text-slate-600 bg-slate-100 text-[11px] font-semibold px-2 py-1 rounded-full">Cette semaine</span>';
+        const card = document.createElement('div');
+        card.className = "card-hover fade-in bg-white rounded-2xl p-5 border border-slate-100 shadow-soft";
+        card.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cmk-600 to-cmk-800 text-white grid place-items-center font-display font-bold text-lg shadow-soft">${initials}</div>
+            <div>
+              <div class="font-display font-bold text-cmk-900 leading-tight">${d.name}</div>
+              <div class="text-cmk-600 text-xs font-semibold mt-0.5">${d.spec}</div>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            ${d.langs.map(l => `<span class="text-[10px] uppercase tracking-wider font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">${l}</span>`).join('')}
+          </div>
+          <div class="mt-4 flex items-center justify-between text-xs text-slate-500">
+            <span>${d.exp} ans d'expérience</span>
+            ${availBadge}
+          </div>
+          <button onclick="pickDoctorForRdv('${d.spec}')" class="mt-4 w-full bg-cmk-50 hover:bg-cmk-100 text-cmk-700 font-semibold py-2 rounded-xl text-sm transition">Prendre RDV</button>`;
+        grid.appendChild(card);
+      });
+    }
+    ['filterSpecialty','filterLanguage','filterAvailability'].forEach(id =>
+      document.getElementById(id).addEventListener('change', renderDoctors)
+    );
+    renderDoctors();
+
+    document.getElementById('globalSearch').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderServices();
+      renderDoctors();
+      const hint = document.getElementById('searchHint');
+      const hintText = document.getElementById('searchHintText');
+      if (searchQuery.trim().length > 0) {
+        hint.classList.remove('hidden');
+        const nbS = document.getElementById('servicesCount').textContent;
+        const nbD = document.getElementById('doctorsCount').textContent;
+        hintText.textContent = `${nbS} service(s) et ${nbD} médecin(s) correspondent à « ${searchQuery} »`;
+      } else {
+        hint.classList.add('hidden');
+      }
+    });
+    function scrollToResults() {
+      if (searchQuery.trim().length > 0) document.getElementById('services').scrollIntoView({behavior:'smooth'});
+    }
+
+    let currentStep = 1;
+    let rdvData = { service: null, date: null, time: null };
+
+    const rdvChoicesEl = document.getElementById('rdvServiceChoices');
+    services.forEach(s => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = "flex items-center gap-3 text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:border-cmk-500 hover:bg-cmk-50 transition";
+      b.dataset.id = s.id;
+      b.innerHTML = `<span class="text-2xl">${s.icon}</span><span><span class="block font-semibold text-slate-800 text-sm">${s.name}</span><span class="block text-xs text-slate-500">${s.cat}</span></span>`;
+      b.onclick = () => selectService(s.id, b);
+      rdvChoicesEl.appendChild(b);
+    });
+    function selectService(id, el) {
+      rdvData.service = id;
+      document.querySelectorAll('#rdvServiceChoices button').forEach(x => x.classList.remove('border-cmk-500','bg-cmk-50','ring-2','ring-cmk-500'));
+      el.classList.add('border-cmk-500','bg-cmk-50','ring-2','ring-cmk-500');
+      document.getElementById('nextBtn1').disabled = false;
+    }
+    function pickServiceForRdv(id) {
+      rdvData.service = id;
+      document.getElementById('rdv').scrollIntoView({behavior:'smooth'});
+      const btn = document.querySelector(`#rdvServiceChoices button[data-id="${id}"]`);
+      if (btn) selectService(id, btn);
+    }
+    function pickDoctorForRdv(spec) {
+      const match = services.find(s => s.name.toLowerCase().includes(spec.toLowerCase().split(' ')[0])) || services[0];
+      pickServiceForRdv(match.id);
+    }
+
+    const dateChoicesEl = document.getElementById('dateChoices');
+    const timeChoicesEl = document.getElementById('timeChoices');
+    function buildDates() {
+      dateChoicesEl.innerHTML = "";
+      const days = ["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
+      for (let i = 0; i < 10; i++) {
+        const d = new Date(); d.setDate(d.getDate() + i);
+        const iso = d.toISOString().slice(0,10);
+        const b = document.createElement('button'); b.type = 'button'; b.dataset.date = iso;
+        b.className = "p-2 rounded-xl border border-slate-200 bg-slate-50 hover:border-cmk-500 hover:bg-cmk-50 transition text-center";
+        b.innerHTML = `<div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">${days[d.getDay()]}</div><div class="text-base font-bold text-slate-800">${d.getDate()}</div>`;
+        b.onclick = () => {
+          rdvData.date = iso;
+          document.querySelectorAll('#dateChoices button').forEach(x => x.classList.remove('border-cmk-500','bg-cmk-50','ring-2','ring-cmk-500'));
+          b.classList.add('border-cmk-500','bg-cmk-50','ring-2','ring-cmk-500');
+          checkStep2();
+        };
+        dateChoicesEl.appendChild(b);
+      }
+    }
+    function buildTimes() {
+      timeChoicesEl.innerHTML = "";
+      const slots = ["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00","18:00"];
+      slots.forEach((t,i) => {
+        const busy = i === 2 || i === 5;
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = `p-2 rounded-xl border text-sm font-semibold transition ${busy ? 'border-slate-200 bg-slate-100 text-slate-400 line-through cursor-not-allowed' : 'border-slate-200 bg-slate-50 hover:border-cmk-500 hover:bg-cmk-50 text-slate-800'}`;
+        b.textContent = t;
+        b.disabled = busy;
+        b.onclick = () => {
+          rdvData.time = t;
+          document.querySelectorAll('#timeChoices button').forEach(x => x.classList.remove('border-cmk-500','bg-cmk-50','ring-2','ring-cmk-500'));
+          b.classList.add('border-cmk-500','bg-cmk-50','ring-2','ring-cmk-500');
+          checkStep2();
+        };
+        timeChoicesEl.appendChild(b);
+      });
+    }
+    function checkStep2() { document.getElementById('nextBtn2').disabled = !(rdvData.date && rdvData.time); }
+
+    function nextStep() {
+      if (currentStep === 1 && !rdvData.service) return;
+      if (currentStep === 2 && (!rdvData.date || !rdvData.time)) return;
+      currentStep++; updateStepUI();
+      if (currentStep === 2) { buildDates(); buildTimes(); }
+    }
+    function prevStep() { currentStep = Math.max(1, currentStep - 1); updateStepUI(); }
+    function updateStepUI() {
+      document.querySelectorAll('.step-content').forEach(c => c.classList.toggle('hidden', +c.dataset.step !== currentStep));
+      document.querySelectorAll('#stepIndicator .step').forEach((s, i) => {
+        s.classList.toggle('bg-cmk-600', i < currentStep);
+        s.classList.toggle('bg-slate-200', i >= currentStep);
+      });
+    }
+
+    function submitRdv(e) {
+      e.preventDefault();
+      const svc = services.find(s => s.id === rdvData.service);
+      const d = new Date(rdvData.date);
+      const dateStr = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('rdvForm').classList.add('hidden');
+      document.getElementById('rdvSuccess').classList.remove('hidden');
+      document.getElementById('rdvSummary').innerHTML = `
+        <div><span class="text-cmk-600 font-semibold">Service :</span> ${svc.name}</div>
+        <div><span class="text-cmk-600 font-semibold">Date :</span> ${dateStr}</div>
+        <div><span class="text-cmk-600 font-semibold">Heure :</span> ${rdvData.time}</div>
+        <div class="mt-2 text-cmk-700"><strong>Référence :</strong> CMK-${Math.floor(100000 + Math.random()*899999)}</div>
+      `;
+    }
+  </script>
+</body>
+</html>
